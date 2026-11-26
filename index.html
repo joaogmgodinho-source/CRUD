@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achados e Perdidos - Escola</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <h1>📦 Sistema de Achados e Perdidos</h1>
+
+    <!-- Formulário de cadastro [C - create] -->
+    <form id="form-cadastro">
+        <h3>Cadastrar novo item encontrado</h3>
+        <input type="text" id="titulo" placeholder="(ex: Garrafa azul)">
+        <input type="text" id="descricao" placeholder="Descrição (cor, marca, detalhes...)">
+        <input type="text" id="local_encontrado" placeholder="Local encontrado (ex: Quadra)" required>
+        <input type="date" id="data_encontro" required>
+        <button type="submit">Cadastrar Item</button>
+    </form>
+
+    <!-- Tabela de Listagem [R - read / U - update / D - delete] -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Descrição</th>
+                <th>Local</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <!-- O JavaScript vai preencher este tbody automaticamente -->
+        <tbody id="tabela-itens"></tbody>
+    </table>
+
+    <!-- importa o JavaScript -->
+    <script src="script.js"></script>
+
+
+</body>
+</html>
