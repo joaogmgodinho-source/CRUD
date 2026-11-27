@@ -22,9 +22,10 @@ input, button {
 
 button {
     cursor: pointer;
-    background: #f4f6f9;
+    background: #0f2c59;
     border: none;
     border-radius: 4px;
+    color: white;
 }
 
 table {
@@ -49,7 +50,13 @@ th {
     color: white;
 }
 
-
+form button {
+    cursor: pointer;
+    background: #f4f6f9;
+    border: none;
+    border-radius: 4px;
+    color: #0f2c59;
+}
 
 
 

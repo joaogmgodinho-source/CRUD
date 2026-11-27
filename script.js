@@ -23,7 +23,7 @@ async function carregarItens() {
 
             const botaoAcao = item.status === "Disponivel"
                 ? `<button onclick="devolverItem(${item.id})">Devolver</button>`
-                : `<span>Retirado por: <b>${item.retirado.por}</b></span>`;
+                : `<span>Retirado por: <b>${item.retirado_por}</b></span>`;
 
             tr.innerHTML = `
                 <td>${item.id}</td>
@@ -54,7 +54,7 @@ async function cadastrarItem(evento) {
     const novoItem = {
         titulo: document.getElementById("titulo").value,
         descricao: document.getElementById("descricao").value,
-        local_encontrado: document.getElementById("local)encontrado").value,
+        local_encontrado: document.getElementById("local_encontrado").value,
         data_encontro: document.getElementById("data_encontro").value
     };
 
@@ -80,7 +80,7 @@ async function devolverItem(id) {
     const nomePessoa = prompt("Digite o nome de quem está retirando o item")
     if (!nomePessoa) return;
 
-    const resposta = await fetch (`${API_URL}/${id}/devolver`, {
+    const resposta = await fetch(`${API_URL}/${id}/devolver`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ retirado_por: nomePessoa})

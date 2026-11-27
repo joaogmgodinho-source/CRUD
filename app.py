@@ -1,8 +1,8 @@
-from flask import flask, request, jsonify
+from flask import Flask, request, jsonify
 from flask_cors import CORS
 from conexao import conectar
 
-app = flask(__name__)
+app = Flask(__name__)
 CORS(app) # Libera o acesso do frontend HTML/JS
 
 # [R] READ - Listar todos os itens cadastrados
@@ -26,20 +26,20 @@ def criar_item():
 
 
     if not dados.get("titulo") or not dados.get("local_encontrado"):
-        return jsonify({"erro": "Título, descrição, local_encontrado, data_encontro"})
+        return jsonify({"erro": "titulo, descricao, local_encontrado, data_encontro"})
 
     conn = conectar()
     cursor = conn.cursor()
 
     sql = """ 
-        INSERT INTO itens (titulo, descricao, local_encontrado, data_encontrado)
+        INSERT INTO itens (titulo, descricao, local_encontrado, data_encontro)
         VALUES (%s, %s, %s, %s)
     """
 
     valores = (
         dados["titulo"],
         dados.get("descricao", ""),
-        dados["local)encontrado"],
+        dados["local_encontrado"],
         dados["data_encontro"]
     )
 
@@ -52,9 +52,9 @@ def criar_item():
     return jsonify({"mensagem": "Item cadastrado!", "id": novo_id}), 201
 
 # [U] UPDATE - Registrar a devolução de um item pelo ID
-@app.route("/item/<int:id>/devolver", methods=["PUT"])
+@app.route("/itens/<int:id>/devolver", methods=["PUT"])
 def devolver_item(id):
-    dados = request.json()
+    dados = request.get_json()
     retirado_por = dados.get("retirado_por")
 
     if not retirado_por:
@@ -82,7 +82,7 @@ def devolver_item(id):
     return jsonify({"mensagem": "Devolução registrada com sucesso!"}), 200
 
 # [D] DELETE - Excluir um registro incorreto pelo ID
-@app.route ("/itens/<int:id>", methods=["DELETE"])
+@app.route("/itens/<int:id>", methods=["DELETE"])
 def deletar_item(id):
     conn = conectar()
     cursor = conn.cursor()
@@ -96,7 +96,9 @@ def deletar_item(id):
     conn.close()
 
     if linhas_afetadas == 0:
-        return jsonify({"erro": "Item removido do sistema."}), 200
+        return jsonify({"erro": "Item não encontrado."}), 404
+    
+    return jsonify({"mensagem": "Item removido do sistema."}), 200
     
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
