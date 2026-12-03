@@ -21,9 +21,11 @@ async function carregarItens() {
         itens.forEach(item => {
             const tr = document.createElement("tr");
 
-            const botaoAcao = item.status === "Disponivel"
-                ? `<button onclick="devolverItem(${item.id})">Devolver</button>`
-                : `<span>Retirado por: <b>${item.retirado_por}</b></span>`;
+            const status = String(item.status || "").trim().toLowerCase();
+
+            const botaoAcao = status === "disponivel"
+            ? `<button onclick="devolverItem(${item.id})">Devolver</button>`
+            : `<span>Retirado por: <b>${item.retirado_por || "Não informado"}</b></span>`;
 
             tr.innerHTML = `
                 <td>${item.id}</td>
